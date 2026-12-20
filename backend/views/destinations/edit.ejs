@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Destination | Pakistan Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-2xl mx-auto p-8">
+
+        <h1 class="text-3xl font-bold text-green-800 mb-6">
+            Edit Destination
+        </h1>
+
+        <form action="/destinations/edit/<%= destination._id %>"
+              method="POST"
+              class="bg-white p-6 rounded-lg shadow space-y-5">
+
+            <div>
+                <label class="block font-semibold mb-2">Destination Name</label>
+                <input type="text" name="name"
+                       value="<%= destination.name %>"
+                       required
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Location</label>
+                <input type="text" name="location"
+                       value="<%= destination.location %>"
+                       required
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Description</label>
+                <textarea name="description" required
+                          class="w-full border rounded-lg p-3"
+                          rows="4"><%= destination.description %></textarea>
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Image URL or Filename</label>
+                <input type="text" name="image"
+                       value="<%= destination.image || '' %>"
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Best Time to Visit</label>
+                <input type="text" name="bestTime"
+                       value="<%= destination.bestTime || '' %>"
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <div class="flex gap-3">
+
+                <button type="submit"
+                        class="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    Update Destination
+                </button>
+
+                <a href="/destinations"
+                   class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

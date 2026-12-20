@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Booking | Pakistan Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-2xl mx-auto p-8">
+
+        <h1 class="text-3xl font-bold text-green-800 mb-6">
+            Edit Customer Booking
+        </h1>
+
+        <form action="/bookings/edit/<%= booking._id %>"
+              method="POST"
+              class="bg-white shadow rounded-lg p-6 space-y-4">
+
+            <div>
+                <label class="block font-semibold mb-1">Customer Name</label>
+                <input type="text" name="customerName"
+                       value="<%= booking.customerName %>" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Email</label>
+                <input type="email" name="email"
+                       value="<%= booking.email %>" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Phone Number</label>
+                <input type="tel" name="phone"
+                       value="<%= booking.phone %>" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Tour Name</label>
+                <input type="text" name="tourName"
+                       value="<%= booking.tourName %>" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Travel Date</label>
+                <input type="date" name="travelDate"
+                       value="<%= booking.travelDate.toISOString().split('T')[0] %>"
+                       required class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Number of People</label>
+                <input type="number" name="numberOfPeople"
+                       value="<%= booking.numberOfPeople %>"
+                       min="1" required class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Additional Message</label>
+                <textarea name="message" rows="4"
+                          class="w-full border rounded p-2"><%= booking.message || '' %></textarea>
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Booking Status</label>
+                <select name="status" class="w-full border rounded p-2">
+                    <option value="Pending"
+                        <%= booking.status === "Pending" ? "selected" : "" %>>
+                        Pending
+                    </option>
+
+                    <option value="Confirmed"
+                        <%= booking.status === "Confirmed" ? "selected" : "" %>>
+                        Confirmed
+                    </option>
+
+                    <option value="Cancelled"
+                        <%= booking.status === "Cancelled" ? "selected" : "" %>>
+                        Cancelled
+                    </option>
+                </select>
+            </div>
+
+            <div class="flex gap-3">
+
+                <button type="submit"
+                        class="bg-green-700 text-white px-5 py-2 rounded hover:bg-green-800">
+                    Update Booking
+                </button>
+
+                <a href="/bookings"
+                   class="bg-gray-500 text-white px-5 py-2 rounded hover:bg-gray-600">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
