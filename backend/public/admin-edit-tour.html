@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Tour | Pakistan Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-2xl mx-auto p-8">
+
+        <h1 class="text-3xl font-bold text-green-800 mb-6">
+            Edit Tour Package
+        </h1>
+
+        <form id="editTourForm"
+              class="bg-white shadow rounded-lg p-6 space-y-4">
+
+            <div>
+                <label class="block font-semibold mb-1">Tour Name</label>
+                <input type="text" id="name" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Duration</label>
+                <input type="text" id="duration" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Price (Rs.)</label>
+                <input type="number" id="price" min="0" required
+                       class="w-full border rounded p-2">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Description</label>
+                <textarea id="description" rows="4" required
+                          class="w-full border rounded p-2"></textarea>
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Image URL</label>
+                <input type="text" id="image"
+                       class="w-full border rounded p-2"
+                       placeholder="Enter image URL">
+
+                <img id="imagePreview"
+                     src=""
+                     alt="Tour image preview"
+                     class="hidden w-full h-48 object-cover rounded-lg mt-3">
+            </div>
+
+            <p id="message" class="text-sm text-gray-600">
+                Loading tour details...
+            </p>
+
+            <div class="flex gap-3">
+
+                <button type="submit" id="updateButton"
+                        disabled
+                        class="bg-green-700 text-white px-5 py-2 rounded hover:bg-green-800 disabled:opacity-50">
+                    Update Tour
+                </button>
+
+                <a href="/admin-tours.html"
+                   class="bg-gray-500 text-white px-5 py-2 rounded hover:bg-gray-600">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const tourId = params.get("id");
+
+        const form = document.getElementById("editTourForm");
+        const message = document.getElementById("message");
+        const updateButton = document.getElementById("updateButton");
+        const imageInput = document.getElementById("image");
+        const imagePreview = document.getElementById("imagePreview");
+
+        // Show image preview
+        function updateImagePreview(url) {
+            if (url.trim()) {
+                imagePreview.src = url.trim();
+                imagePreview.classList.remove("hidden");
+
+                imagePreview.onerror = function () {
+                    imagePreview.classList.add("hidden");
+                };
+            } else {
+                imagePreview.classList.add("hidden");
+                imagePreview.src = "";
+            }
+        }
+
+        imageInput.addEventListener("input", function () {
+            updateImagePreview(this.value);
+        });
+
+        // Load existing tour details
+        async function loadTour() {
+
+            if (!tourId) {
+                message.textContent = "Tour ID is missing.";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            try {
+                const response = await fetch("/tours");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error("Could not load tours.");
+                }
+
+                const tour = data.tours.find(item => item._id === tourId);
+
+                if (!tour) {
+                    throw new Error("Tour not found.");
+                }
+
+                document.getElementById("name").value = tour.name;
+                document.getElementById("duration").value = tour.duration;
+                document.getElementById("price").value = tour.price;
+                document.getElementById("description").value = tour.description;
+                imageInput.value = tour.image || "";
+
+                updateImagePreview(tour.image || "");
+
+                message.textContent = "Tour details loaded successfully.";
+                message.className = "text-sm text-green-700";
+
+                updateButton.disabled = false;
+
+            } catch (error) {
+                message.textContent = error.message;
+                message.className = "text-sm text-red-600";
+            }
+        }
+
+        // Update tour
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (!tourId) {
+                message.textContent = "Tour ID is missing.";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            const updatedTour = {
+                name: document.getElementById("name").value.trim(),
+                duration: document.getElementById("duration").value.trim(),
+                price: Number(document.getElementById("price").value),
+                description: document.getElementById("description").value.trim(),
+                image: imageInput.value.trim()
+            };
+
+            try {
+                updateButton.disabled = true;
+                updateButton.textContent = "Updating...";
+
+                const response = await fetch("/tours/" + tourId, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(updatedTour)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Update failed.");
+                }
+
+                alert("Tour updated successfully!");
+                window.location.href = "/admin-tours.html";
+
+            } catch (error) {
+                message.textContent = error.message;
+                message.className = "text-sm text-red-600";
+
+                updateButton.disabled = false;
+                updateButton.textContent = "Update Tour";
+            }
+        });
+
+        loadTour();
+    </script>
+
+</body>
+</html>

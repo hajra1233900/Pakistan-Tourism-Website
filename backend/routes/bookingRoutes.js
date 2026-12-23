@@ -4,9 +4,7 @@ const router = express.Router();
 
 const {
     getAllBookings,
-    getBookingForm,
     createBooking,
-    getEditBookingForm,
     updateBooking,
     deleteBooking,
     getPublicBookingForm,
@@ -17,20 +15,10 @@ const {
 router.get("/book/:tourId", getPublicBookingForm);
 router.post("/book/:tourId", createPublicBooking);
 
-// ADMIN BOOKING CRUD ROUTES
-// READ
+// ADMIN BOOKING API ROUTES
 router.get("/", getAllBookings);
-
-// CREATE
-router.get("/new", getBookingForm);
 router.post("/", createBooking);
-
-// UPDATE
-router.get("/edit/:id", getEditBookingForm);
-router.post("/edit/:id", updateBooking);
-
-// DELETE
-router.post("/delete/:id", deleteBooking);
+router.put("/:id", updateBooking);
+router.delete("/:id", deleteBooking);
 
 module.exports = router;
-

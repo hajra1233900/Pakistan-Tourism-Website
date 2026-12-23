@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation | National Tourism Pakistan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <h1 class="text-2xl font-bold text-green-700">
+                National Tourism
+            </h1>
+        </div>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <main class="flex-grow flex items-center justify-center px-6 py-12">
+
+        <div class="bg-white rounded-xl shadow-lg max-w-2xl w-full p-8 text-center">
+
+            <!-- Success Icon -->
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="text-5xl text-green-700">✓</span>
+            </div>
+
+            <h2 class="text-3xl font-bold text-green-800 mb-3">
+                Booking Submitted Successfully!
+            </h2>
+
+            <p class="text-gray-600 mb-8">
+                Thank you for choosing National Tourism Pakistan.
+                Your booking request has been received.
+            </p>
+
+            <!-- Booking Details -->
+            <div class="bg-gray-50 rounded-lg p-6 text-left mb-8">
+
+                <h3 class="text-xl font-bold text-gray-800 mb-5">
+                    Booking Details
+                </h3>
+
+                <div class="space-y-4">
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Customer Name:</span>
+                        <span id="customerName" class="font-semibold text-gray-800 text-right"></span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Email:</span>
+                        <span id="email" class="font-semibold text-gray-800 text-right"></span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Phone:</span>
+                        <span id="phone" class="font-semibold text-gray-800 text-right"></span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Tour:</span>
+                        <span id="tourName" class="font-semibold text-gray-800 text-right"></span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Travel Date:</span>
+                        <span id="travelDate" class="font-semibold text-gray-800 text-right"></span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Number of People:</span>
+                        <span id="numberOfPeople" class="font-semibold text-gray-800 text-right"></span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-600">Status:</span>
+                        <span class="text-yellow-700 font-semibold">Pending</span>
+                    </div>
+
+                    <div id="message-row" class="hidden border-t pt-3">
+                        <p class="text-gray-600 mb-1">Additional Message:</p>
+                        <p id="message" class="text-gray-800"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="text-gray-600 mb-6">
+                Our team will review your booking request and contact you.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+
+                <a href="tours.html"
+                   class="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    Explore More Tours
+                </a>
+
+                <a href="index.html"
+                   class="border border-green-700 text-green-700 px-6 py-3 rounded-lg hover:bg-green-50">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center py-5">
+        <p class="text-gray-400">
+            © 2026 National Tourism Pakistan. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        const bookingData = sessionStorage.getItem("bookingDetails");
+
+        if (!bookingData) {
+
+            document.querySelector("main").innerHTML = `
+                <div class="bg-white rounded-xl shadow-lg max-w-xl p-8 text-center">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                        No Booking Details Found
+                    </h2>
+
+                    <p class="text-gray-600 mb-6">
+                        Please submit a booking request first.
+                    </p>
+
+                    <a href="tours.html"
+                       class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg">
+                        Browse Tours
+                    </a>
+                </div>
+            `;
+
+        } else {
+
+            const booking = JSON.parse(bookingData);
+
+            document.getElementById("customerName").textContent =
+                booking.customerName;
+
+            document.getElementById("email").textContent =
+                booking.email;
+
+            document.getElementById("phone").textContent =
+                booking.phone;
+
+            document.getElementById("tourName").textContent =
+                booking.tourName;
+
+            document.getElementById("travelDate").textContent =
+                new Date(booking.travelDate).toLocaleDateString();
+
+            document.getElementById("numberOfPeople").textContent =
+                booking.numberOfPeople;
+
+            if (booking.message) {
+
+                document.getElementById("message").textContent =
+                    booking.message;
+
+                document.getElementById("message-row").classList.remove("hidden");
+
+            }
+
+            // Clear temporary booking data after displaying it
+            sessionStorage.removeItem("bookingDetails");
+
+        }
+
+    </script>
+
+</body>
+</html>

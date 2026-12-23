@@ -5,28 +5,26 @@ const router = express.Router();
 const {
     getAllDestinations,
     getPublicDestinations,
-    getAddForm,
     createDestination,
-    getEditForm,
     updateDestination,
     deleteDestination
 } = require("../controllers/destinationController");
 
-// PUBLIC: Display destinations on visitor website
+const upload = require("../middleware/upload");
+
+// PUBLIC: Get all destinations
 router.get("/public", getPublicDestinations);
 
-// READ: Display all destinations (admin)
+// READ: Get all destinations for admin
 router.get("/", getAllDestinations);
 
-// CREATE
-router.get("/new", getAddForm);
-router.post("/", createDestination);
+// CREATE: Add destination with image
+router.post("/", upload.single("image"), createDestination);
 
-// UPDATE
-router.get("/edit/:id", getEditForm);
-router.post("/edit/:id", updateDestination);
+// UPDATE: Edit destination with image
+router.put("/:id", upload.single("image"), updateDestination);
 
-// DELETE
-router.post("/delete/:id", deleteDestination);
+// DELETE: Remove destination
+router.delete("/:id", deleteDestination);
 
 module.exports = router;

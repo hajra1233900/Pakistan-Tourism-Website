@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | National Tourism Pakistan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-green-800 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold">
+                National Tourism Admin
+            </h1>
+
+            <a href="index.html"
+               class="bg-white text-green-800 px-5 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                View Website
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold text-gray-800">
+                Admin Dashboard
+            </h2>
+
+            <p class="text-gray-600 mt-2">
+                Manage your tourism website from one place.
+            </p>
+        </div>
+
+        <!-- Management Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Destinations -->
+            <div class="bg-white rounded-xl shadow-md p-8">
+
+                <h3 class="text-2xl font-bold text-green-800 mb-3">
+                    Manage Destinations
+                </h3>
+
+                <p class="text-gray-600 mb-6">
+                    Add, view, update and delete tourist destinations.
+                </p>
+
+                <a href="admin-destinations.html"
+                   class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    Manage Destinations
+                </a>
+
+            </div>
+
+            <!-- Tours -->
+            <div class="bg-white rounded-xl shadow-md p-8">
+
+                <h3 class="text-2xl font-bold text-green-800 mb-3">
+                    Manage Tours
+                </h3>
+
+                <p class="text-gray-600 mb-6">
+                    Create and manage tourism packages and prices.
+                </p>
+
+                <a href="admin-tours.html"
+                   class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    Manage Tours
+                </a>
+
+            </div>
+
+            <!-- Bookings -->
+            <div class="bg-white rounded-xl shadow-md p-8">
+
+                <h3 class="text-2xl font-bold text-green-800 mb-3">
+                    Manage Bookings
+                </h3>
+
+                <p class="text-gray-600 mb-6">
+                    View customer reservations, update their status and manage bookings.
+                </p>
+
+                <a href="admin-bookings.html"
+                   class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    Manage Bookings
+                </a>
+
+            </div>
+
+            <!-- Contact Messages -->
+            <div class="bg-white rounded-xl shadow-md p-8">
+
+                <h3 class="text-2xl font-bold text-green-800 mb-3">
+                    Contact Messages
+                </h3>
+
+                <p class="text-gray-600 mb-6">
+                    View messages submitted by visitors and delete messages when needed.
+                </p>
+
+                <a href="admin-contacts.html"
+                   class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    View Messages
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center py-5 mt-12">
+
+        <p class="text-gray-400">
+            © 2026 National Tourism Pakistan. Admin Panel.
+        </p>
+
+    </footer>
+
+</body>
+</html>

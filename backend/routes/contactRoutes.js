@@ -1,9 +1,20 @@
+
 const express = require("express");
 const router = express.Router();
 
-const { createContact } = require("../controllers/contactController");
+const {
+    createContact,
+    getAllContacts,
+    deleteContact
+} = require("../controllers/contactController");
 
-// CREATE: Submit contact form
+// PUBLIC: Submit contact message
 router.post("/", createContact);
+
+// ADMIN: Get all contact messages
+router.get("/", getAllContacts);
+
+// ADMIN: Delete contact message
+router.delete("/:id", deleteContact);
 
 module.exports = router;

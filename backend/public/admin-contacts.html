@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Messages | Pakistan Tourism</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-7xl mx-auto p-8">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+
+            <div>
+                <h1 class="text-3xl font-bold text-green-800">
+                    Contact Messages
+                </h1>
+
+                <p class="text-gray-600 mt-2">
+                    View messages submitted by website visitors.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+
+                <a href="admin-dashboard.html"
+                   class="bg-gray-600 text-white px-5 py-2 rounded-lg hover:bg-gray-700">
+                    Back to Dashboard
+                </a>
+
+                <button onclick="loadContacts()"
+                        class="bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800">
+                    Refresh
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Messages Container -->
+        <div id="contacts-container"
+             class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <p class="text-gray-600">Loading messages...</p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // LOAD ALL CONTACT MESSAGES
+        async function loadContacts() {
+
+            const container = document.getElementById("contacts-container");
+
+            container.innerHTML = `
+                <p class="text-gray-600">Loading messages...</p>
+            `;
+
+            try {
+
+                const response = await fetch("/contact");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not load messages.");
+                }
+
+                if (data.contacts.length === 0) {
+
+                    container.innerHTML = `
+                        <div class="col-span-full bg-white p-8 rounded-lg shadow text-center">
+                            <h2 class="text-xl font-semibold text-gray-700">
+                                No Messages Yet
+                            </h2>
+
+                            <p class="text-gray-500 mt-2">
+                                Contact messages submitted by visitors will appear here.
+                            </p>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                data.contacts.forEach(contact => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "bg-white rounded-lg shadow-md p-6";
+
+                    // Name
+                    const name = document.createElement("h2");
+                    name.className = "text-xl font-bold text-green-800 mb-3";
+                    name.textContent = contact.name;
+
+                    // Email
+                    const email = document.createElement("p");
+                    email.className = "text-gray-600 mb-2";
+                    email.textContent = "Email: " + contact.email;
+
+                    // Subject
+                    const subject = document.createElement("p");
+                    subject.className = "font-semibold text-gray-800 mb-2";
+                    subject.textContent = "Subject: " + contact.subject;
+
+                    // Message
+                    const message = document.createElement("p");
+                    message.className = "text-gray-700 mb-4 whitespace-pre-wrap break-words";
+                    message.textContent = contact.message;
+
+                    // Date
+                    const date = document.createElement("p");
+                    date.className = "text-sm text-gray-500 mb-4";
+
+                    date.textContent = "Received: " +
+                        new Date(contact.createdAt).toLocaleString();
+
+                    // Delete Button
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.className =
+                        "bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700";
+
+                    deleteButton.textContent = "Delete Message";
+
+                    deleteButton.addEventListener("click", function () {
+                        deleteContact(contact._id);
+                    });
+
+                    card.append(
+                        name,
+                        email,
+                        subject,
+                        message,
+                        date,
+                        deleteButton
+                    );
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                container.innerHTML = "";
+
+                const errorMessage = document.createElement("p");
+                errorMessage.className = "text-red-600";
+                errorMessage.textContent = error.message;
+
+                container.appendChild(errorMessage);
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // DELETE CONTACT MESSAGE
+        async function deleteContact(id) {
+
+            if (!confirm("Are you sure you want to delete this message?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/contact/" + id, {
+                    method: "DELETE"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not delete message.");
+                }
+
+                alert("Message deleted successfully!");
+
+                loadContacts();
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        // LOAD MESSAGES WHEN PAGE OPENS
+        loadContacts();
+
+    </script>
+
+</body>
+
+</html>

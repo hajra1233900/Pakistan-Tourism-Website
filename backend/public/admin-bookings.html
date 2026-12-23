@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings | National Tourism Pakistan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-green-800 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold">
+                Manage Bookings
+            </h1>
+
+            <a href="admin-dashboard.html"
+               class="bg-white text-green-800 px-5 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800">
+                    Customer Bookings
+                </h2>
+
+                <p class="text-gray-600 mt-2">
+                    View and manage all tour reservations.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3">
+
+                <a href="admin-add-booking.html"
+                   class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800">
+                    + Add New Booking
+                </a>
+
+                <button onclick="loadBookings()"
+                        class="bg-gray-700 text-white px-5 py-3 rounded-lg hover:bg-gray-800">
+                    Refresh Bookings
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="message" class="mb-5 text-sm"></p>
+
+        <!-- Bookings Table -->
+        <div class="bg-white rounded-xl shadow-md overflow-x-auto">
+
+            <table class="w-full text-left">
+
+                <thead class="bg-green-800 text-white">
+
+                    <tr>
+                        <th class="p-4">Customer</th>
+                        <th class="p-4">Contact</th>
+                        <th class="p-4">Tour</th>
+                        <th class="p-4">Travel Date</th>
+                        <th class="p-4">People</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="bookings-container">
+
+                    <tr>
+                        <td colspan="7" class="p-6 text-center text-gray-500">
+                            Loading bookings...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+
+        const container = document.getElementById("bookings-container");
+        const message = document.getElementById("message");
+
+        // Load all bookings
+        async function loadBookings() {
+
+            container.innerHTML = `
+                <tr>
+                    <td colspan="7" class="p-6 text-center">
+                        Loading bookings...
+                    </td>
+                </tr>
+            `;
+
+            try {
+
+                const response = await fetch("/bookings");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not load bookings.");
+                }
+
+                container.innerHTML = "";
+
+                if (data.bookings.length === 0) {
+
+                    container.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="p-6 text-center text-gray-500">
+                                No bookings found.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                data.bookings.forEach(booking => {
+
+                    const row = document.createElement("tr");
+                    row.className = "border-b hover:bg-gray-50";
+
+                    // Customer Name
+                    const customer = document.createElement("td");
+                    customer.className = "p-4";
+                    customer.textContent = booking.customerName;
+
+                    // Contact Information
+                    const contact = document.createElement("td");
+                    contact.className = "p-4";
+
+                    const email = document.createElement("p");
+                    email.textContent = booking.email;
+
+                    const phone = document.createElement("p");
+                    phone.className = "text-gray-500 text-sm";
+                    phone.textContent = booking.phone;
+
+                    contact.append(email, phone);
+
+                    // Tour Name
+                    const tour = document.createElement("td");
+                    tour.className = "p-4";
+                    tour.textContent = booking.tourName;
+
+                    // Travel Date
+                    const date = document.createElement("td");
+                    date.className = "p-4";
+
+                    date.textContent = booking.travelDate
+                        ? new Date(booking.travelDate).toLocaleDateString()
+                        : "Not specified";
+
+                    // Number of People
+                    const people = document.createElement("td");
+                    people.className = "p-4";
+                    people.textContent = booking.numberOfPeople;
+
+                    // Booking Status
+                    const statusCell = document.createElement("td");
+                    statusCell.className = "p-4";
+
+                    const statusSelect = document.createElement("select");
+
+                    statusSelect.className =
+                        "border rounded-lg px-2 py-2 text-sm";
+
+                    ["Pending", "Confirmed", "Cancelled"].forEach(status => {
+
+                        const option = document.createElement("option");
+
+                        option.value = status;
+                        option.textContent = status;
+
+                        if (booking.status === status) {
+                            option.selected = true;
+                        }
+
+                        statusSelect.appendChild(option);
+
+                    });
+
+                    statusSelect.addEventListener("change", async function () {
+
+                        statusSelect.disabled = true;
+
+                        try {
+
+                            const response = await fetch(
+                                "/bookings/" + booking._id,
+                                {
+                                    method: "PUT",
+                                    headers: {
+                                        "Content-Type": "application/json"
+                                    },
+                                    body: JSON.stringify({
+                                        status: statusSelect.value
+                                    })
+                                }
+                            );
+
+                            const data = await response.json();
+
+                            if (!response.ok || !data.success) {
+                                throw new Error(data.message || "Status update failed.");
+                            }
+
+                            message.className = "mb-5 text-sm text-green-700";
+                            message.textContent =
+                                "Booking status updated successfully.";
+
+                        } catch (error) {
+
+                            message.className = "mb-5 text-sm text-red-600";
+                            message.textContent = error.message;
+
+                            loadBookings();
+
+                        } finally {
+
+                            statusSelect.disabled = false;
+
+                        }
+
+                    });
+
+                    statusCell.appendChild(statusSelect);
+
+                    // Delete Button
+                    const actionCell = document.createElement("td");
+                    actionCell.className = "p-4";
+
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.className =
+                        "bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700";
+
+                    deleteButton.addEventListener("click", async function () {
+
+                        const confirmDelete = confirm(
+                            "Are you sure you want to delete this booking?"
+                        );
+
+                        if (!confirmDelete) return;
+
+                        deleteButton.disabled = true;
+                        deleteButton.textContent = "Deleting...";
+
+                        try {
+
+                            const response = await fetch(
+                                "/bookings/" + booking._id,
+                                {
+                                    method: "DELETE"
+                                }
+                            );
+
+                            const data = await response.json();
+
+                            if (!response.ok || !data.success) {
+                                throw new Error(data.message || "Could not delete booking.");
+                            }
+
+                            message.className = "mb-5 text-sm text-green-700";
+                            message.textContent = "Booking deleted successfully.";
+
+                            loadBookings();
+
+                        } catch (error) {
+
+                            message.className = "mb-5 text-sm text-red-600";
+                            message.textContent = error.message;
+
+                            deleteButton.disabled = false;
+                            deleteButton.textContent = "Delete";
+
+                        }
+
+                    });
+
+                    actionCell.appendChild(deleteButton);
+
+                    row.append(
+                        customer,
+                        contact,
+                        tour,
+                        date,
+                        people,
+                        statusCell,
+                        actionCell
+                    );
+
+                    container.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="p-6 text-center text-red-600">
+                            ${error.message}
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+        // Initial load
+        loadBookings();
+
+    </script>
+
+</body>
+</html>
+

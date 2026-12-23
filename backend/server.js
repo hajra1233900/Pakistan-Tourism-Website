@@ -10,19 +10,18 @@ const contactRoutes = require("./routes/contactRoutes");
 const path = require("path");
 
 const app = express();
+
 app.use(express.static(path.join(__dirname, "public")));
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// Routes
 app.use("/destinations", destinationRoutes);
 app.use("/tours", tourRoutes);
 app.use("/bookings", bookingRoutes);
 app.use("/contact", contactRoutes);
-
-// EJS configuration
-app.set("view engine", "ejs");
-app.set("views", "./views");
 
 // Test route
 app.get("/", (req, res) => {

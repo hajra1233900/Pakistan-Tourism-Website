@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Destination | Pakistan Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-2xl mx-auto p-8">
+
+        <h1 class="text-3xl font-bold text-green-800 mb-6">
+            Edit Destination
+        </h1>
+
+        <form id="editDestinationForm"
+              class="bg-white p-6 rounded-lg shadow space-y-5">
+
+            <div>
+                <label class="block font-semibold mb-2">Destination Name</label>
+                <input type="text" id="name" required
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Location</label>
+                <input type="text" id="location" required
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Description</label>
+                <textarea id="description" required
+                          class="w-full border rounded-lg p-3"
+                          rows="4"></textarea>
+            </div>
+
+            <!-- Existing Destination Image -->
+            <div>
+                <label class="block font-semibold mb-2">
+                    Current Destination Image
+                </label>
+
+                <img id="currentImage"
+                     src="https://placehold.co/600x400?text=No+Image"
+                     alt="Current destination image"
+                     class="w-full h-56 object-cover rounded-lg mb-3">
+
+                <label class="block font-semibold mb-2">
+                    Upload New Image (Optional)
+                </label>
+
+                <input type="file"
+                       id="image"
+                       accept="image/jpeg,image/png,image/webp"
+                       class="w-full border rounded-lg p-3">
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Allowed formats: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB.
+                    Leave empty to keep the current image.
+                </p>
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">
+                    Best Time to Visit
+                </label>
+
+                <input type="text" id="bestTime"
+                       class="w-full border rounded-lg p-3">
+            </div>
+
+            <p id="message" class="text-sm"></p>
+
+            <div class="flex gap-3">
+
+                <button type="submit"
+                        class="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                    Update Destination
+                </button>
+
+                <a href="/admin-destinations.html"
+                   class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        // Get destination ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const destinationId = params.get("id");
+
+        // Load existing destination details
+        async function loadDestination() {
+
+            const message = document.getElementById("message");
+
+            if (!destinationId) {
+                message.textContent = "Destination ID is missing.";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/destinations");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error("Could not load destination.");
+                }
+
+                const destination = data.destinations.find(
+                    item => item._id === destinationId
+                );
+
+                if (!destination) {
+                    throw new Error("Destination not found.");
+                }
+
+                document.getElementById("name").value = destination.name;
+                document.getElementById("location").value = destination.location;
+                document.getElementById("description").value = destination.description;
+                document.getElementById("bestTime").value = destination.bestTime || "";
+
+                // Display current image
+                const currentImage = document.getElementById("currentImage");
+
+                currentImage.src = destination.image ||
+                    "https://placehold.co/600x400?text=No+Image";
+
+                currentImage.onerror = function() {
+                    this.onerror = null;
+                    this.src = "https://placehold.co/600x400?text=Image+Not+Available";
+                };
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.className = "text-sm text-red-600";
+
+            }
+        }
+
+        // Update destination
+        document.getElementById("editDestinationForm").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const message = document.getElementById("message");
+
+            // Create FormData
+            const formData = new FormData();
+
+            formData.append("name", document.getElementById("name").value);
+            formData.append("location", document.getElementById("location").value);
+            formData.append("description", document.getElementById("description").value);
+            formData.append("bestTime", document.getElementById("bestTime").value);
+
+            // Add image only if a new one is selected
+            const imageFile = document.getElementById("image").files[0];
+
+            if (imageFile) {
+                formData.append("image", imageFile);
+            }
+
+            try {
+
+                const response = await fetch("/destinations/" + destinationId, {
+                    method: "PUT",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Update failed.");
+                }
+
+                alert("Destination updated successfully!");
+
+                window.location.href = "/admin-destinations.html";
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.className = "text-sm text-red-600";
+
+            }
+
+        });
+
+        loadDestination();
+
+    </script>
+
+</body>
+</html>

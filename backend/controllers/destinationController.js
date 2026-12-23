@@ -1,93 +1,135 @@
+
 const Destination = require("../models/Destination");
-// READ: Display all destinations
+
+// READ: Get all destinations for admin
 const getAllDestinations = async (req, res) => {
     try {
         const destinations = await Destination.find();
 
-        res.render("destinations/index", {
+        res.status(200).json({
+            success: true,
             destinations
         });
     } catch (error) {
-        res.status(500).send("Error fetching destinations");
+        res.status(500).json({
+            success: false,
+            message: "Error fetching destinations"
+        });
     }
 };
-// PUBLIC: Display destinations on the visitor website
+
+// PUBLIC: Get destinations for visitor website
 const getPublicDestinations = async (req, res) => {
     try {
         const destinations = await Destination.find();
 
-        res.render("public/destinations", {
+        res.status(200).json({
+            success: true,
             destinations
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Error loading public destinations"
+        });
+    }
+};
+
+// CREATE: Add destination with image
+const createDestination = async (req, res) => {
+    try {
+        const destinationData = {
+            ...req.body
+        };
+
+        if (req.file) {
+            destinationData.image = "/uploads/" + req.file.filename;
+        }
+
+        const destination = await Destination.create(destinationData);
+
+        res.status(201).json({
+            success: true,
+            message: "Destination created successfully",
+            destination
         });
 
     } catch (error) {
-        res.status(500).send("Error loading public destinations");
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
-// CREATE: Display the add destination form
-const getAddForm = (req, res) => {
-    res.render("destinations/create");
-};
-
-// CREATE: Save a new destination
-const createDestination = async (req, res) => {
-    try {
-        await Destination.create(req.body);
-
-        res.redirect("/destinations");
-    } catch (error) {
-        res.status(500).send("Error creating destination");
-    }
-};
-
-// UPDATE: Display the edit form
-const getEditForm = async (req, res) => {
-    try {
-        const destination = await Destination.findById(req.params.id);
-
-        if (!destination) {
-            return res.status(404).send("Destination not found");
-        }
-
-        res.render("destinations/edit", { destination });
-    } catch (error) {
-        res.status(500).send("Error loading destination");
-    }
-};
-
-// UPDATE: Save edited destination
+// UPDATE: Edit destination with image
 const updateDestination = async (req, res) => {
     try {
-        await Destination.findByIdAndUpdate(
+        const destinationData = {
+            ...req.body
+        };
+
+        if (req.file) {
+            destinationData.image = "/uploads/" + req.file.filename;
+        }
+
+        const destination = await Destination.findByIdAndUpdate(
             req.params.id,
-            req.body,
-            { runValidators: true }
+            destinationData,
+            { new: true, runValidators: true }
         );
 
-        res.redirect("/destinations");
+        if (!destination) {
+            return res.status(404).json({
+                success: false,
+                message: "Destination not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Destination updated successfully",
+            destination
+        });
+
     } catch (error) {
-        res.status(500).send("Error updating destination");
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
-// DELETE: Remove a destination
+// DELETE: Remove destination
 const deleteDestination = async (req, res) => {
     try {
-        await Destination.findByIdAndDelete(req.params.id);
+        const destination = await Destination.findByIdAndDelete(
+            req.params.id
+        );
 
-        res.redirect("/destinations");
+        if (!destination) {
+            return res.status(404).json({
+                success: false,
+                message: "Destination not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Destination deleted successfully"
+        });
     } catch (error) {
-        res.status(500).send("Error deleting destination");
+        res.status(500).json({
+            success: false,
+            message: "Error deleting destination"
+        });
     }
 };
 
 module.exports = {
     getAllDestinations,
     getPublicDestinations,
-    getAddForm,
     createDestination,
-    getEditForm,
     updateDestination,
     deleteDestination
 };

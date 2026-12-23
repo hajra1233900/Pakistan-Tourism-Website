@@ -1,66 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Tours - National Tourism Pakistan</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
-
 </head>
 
+<body class="bg-gray-100">
 
-<body>
-
+    <!-- Navigation -->
     <nav class="bg-white shadow-md">
-
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
             <h1 class="text-2xl font-bold text-green-700">
                 National Tourism
             </h1>
 
-
-            <div class="flex space-x-6">
-
-                <a href="index.html"
-                   class="text-gray-700 hover:text-green-700">
-                    Home
-                </a>
-
-                <a href="destinations.html"
-                   class="text-gray-700 hover:text-green-700">
-                    Destinations
-                </a>
-
-                <a href="tours.html"
-                   class="text-green-700 font-semibold">
-                    Tours
-                </a>
-
-                <a href="about.html"
-                   class="text-gray-700 hover:text-green-700">
-                    About Us
-                </a>
-
-                <a href="contact.html"
-                   class="text-gray-700 hover:text-green-700">
-                    Contact
-                </a>
-
+            <div class="flex flex-wrap gap-6">
+                <a href="index.html" class="text-gray-700 hover:text-green-700">Home</a>
+                <a href="destinations.html" class="text-gray-700 hover:text-green-700">Destinations</a>
+                <a href="tours.html" class="text-green-700 font-semibold">Tours</a>
+                <a href="about.html" class="text-gray-700 hover:text-green-700">About Us</a>
+                <a href="contact.html" class="text-gray-700 hover:text-green-700">Contact</a>
             </div>
 
         </div>
-
     </nav>
 
-
+    <!-- Hero Section -->
     <section class="bg-green-700 text-white">
-
         <div class="max-w-7xl mx-auto px-6 py-16 text-center">
 
             <h2 class="text-4xl font-bold mb-4">
@@ -72,11 +43,10 @@
             </p>
 
         </div>
-
     </section>
 
-
-    <section class="py-16 bg-gray-100">
+    <!-- Tours Section -->
+    <section class="py-16">
 
         <div class="max-w-7xl mx-auto px-6">
 
@@ -88,225 +58,10 @@
                 Plan your next unforgettable journey with us.
             </p>
 
+            <div id="tours-container"
+                 class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?w=600"
-                        alt="Hunza Tour"
-                        class="w-full h-56 object-cover">
-
-                    <div class="p-6">
-
-                        <h3 class="text-xl font-bold mb-3">
-                            Hunza Valley Tour
-                        </h3>
-
-                        <p class="text-gray-600 mb-4">
-                            Explore the beautiful mountains and peaceful
-                            valleys of Hunza.
-                        </p>
-
-                        <p class="font-semibold text-green-700 mb-4">
-                            5 Days / 4 Nights
-                        </p>
-
-                        <p class="text-2xl font-bold mb-5">
-                            Rs. 45,000
-                        </p>
-
-                        <a href="contact.html"
-                           class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
-                            Book Now
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600"
-                        alt="Swat Tour"
-                        class="w-full h-56 object-cover">
-
-                    <div class="p-6">
-
-                        <h3 class="text-xl font-bold mb-3">
-                            Swat Valley Tour
-                        </h3>
-
-                        <p class="text-gray-600 mb-4">
-                            Enjoy the green valleys, rivers and beautiful
-                            landscapes of Swat.
-                        </p>
-
-                        <p class="font-semibold text-green-700 mb-4">
-                            4 Days / 3 Nights
-                        </p>
-
-                        <p class="text-2xl font-bold mb-5">
-                            Rs. 35,000
-                        </p>
-
-                        <a href="contact.html"
-                           class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
-                            Book Now
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"
-                        alt="Skardu Tour"
-                        class="w-full h-56 object-cover">
-
-                    <div class="p-6">
-
-                        <h3 class="text-xl font-bold mb-3">
-                            Skardu Adventure
-                        </h3>
-
-                        <p class="text-gray-600 mb-4">
-                            Experience spectacular mountains, lakes
-                            and unforgettable scenery.
-                        </p>
-
-                        <p class="font-semibold text-green-700 mb-4">
-                            6 Days / 5 Nights
-                        </p>
-
-                        <p class="text-2xl font-bold mb-5">
-                            Rs. 55,000
-                        </p>
-
-                        <a href="contact.html"
-                           class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
-                            Book Now
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600"
-                        alt="Murree Tour"
-                        class="w-full h-56 object-cover">
-
-                    <div class="p-6">
-
-                        <h3 class="text-xl font-bold mb-3">
-                            Murree Weekend Tour
-                        </h3>
-
-                        <p class="text-gray-600 mb-4">
-                            Enjoy a relaxing weekend surrounded by
-                            beautiful hills and cool weather.
-                        </p>
-
-                        <p class="font-semibold text-green-700 mb-4">
-                            3 Days / 2 Nights
-                        </p>
-
-                        <p class="text-2xl font-bold mb-5">
-                            Rs. 25,000
-                        </p>
-
-                        <a href="contact.html"
-                           class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
-                            Book Now
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600"
-                        alt="Islamabad Tour"
-                        class="w-full h-56 object-cover">
-
-                    <div class="p-6">
-
-                        <h3 class="text-xl font-bold mb-3">
-                            Islamabad City Tour
-                        </h3>
-
-                        <p class="text-gray-600 mb-4">
-                            Discover the landmarks, parks and beautiful
-                            surroundings of Islamabad.
-                        </p>
-
-                        <p class="font-semibold text-green-700 mb-4">
-                            2 Days / 1 Night
-                        </p>
-
-                        <p class="text-2xl font-bold mb-5">
-                            Rs. 18,000
-                        </p>
-
-                        <a href="contact.html"
-                           class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
-                            Book Now
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"
-                        alt="Naran Kaghan Tour"
-                        class="w-full h-56 object-cover">
-
-                    <div class="p-6">
-
-                        <h3 class="text-xl font-bold mb-3">
-                            Naran Kaghan Tour
-                        </h3>
-
-                        <p class="text-gray-600 mb-4">
-                            Explore beautiful valleys, lakes and
-                            mountain landscapes.
-                        </p>
-
-                        <p class="font-semibold text-green-700 mb-4">
-                            4 Days / 3 Nights
-                        </p>
-
-                        <p class="text-2xl font-bold mb-5">
-                            Rs. 32,000
-                        </p>
-
-                        <a href="contact.html"
-                           class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
-                            Book Now
-                        </a>
-
-                    </div>
-
-                </div>
-
+                <p class="text-gray-600">Loading tour packages...</p>
 
             </div>
 
@@ -314,7 +69,7 @@
 
     </section>
 
-
+    <!-- Footer -->
     <footer class="bg-gray-900 text-white">
 
         <div class="max-w-7xl mx-auto px-6 py-10">
@@ -322,99 +77,155 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
                 <div>
-
-                    <h3 class="text-2xl font-bold mb-4">
-                        National Tourism
-                    </h3>
+                    <h3 class="text-2xl font-bold mb-4">National Tourism</h3>
 
                     <p class="text-gray-400">
                         Discover the beauty, culture and unforgettable
                         destinations of Pakistan.
                     </p>
-
                 </div>
 
-
                 <div>
-
-                    <h3 class="text-xl font-bold mb-4">
-                        Quick Links
-                    </h3>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
 
                     <ul class="space-y-2">
-
-                        <li>
-                            <a href="index.html"
-                               class="text-gray-400 hover:text-white">
-                                Home
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="destinations.html"
-                               class="text-gray-400 hover:text-white">
-                                Destinations
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="tours.html"
-                               class="text-gray-400 hover:text-white">
-                                Tours
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="about.html"
-                               class="text-gray-400 hover:text-white">
-                                About Us
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="contact.html"
-                               class="text-gray-400 hover:text-white">
-                                Contact
-                            </a>
-                        </li>
-
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="destinations.html" class="text-gray-400 hover:text-white">Destinations</a></li>
+                        <li><a href="tours.html" class="text-gray-400 hover:text-white">Tours</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
                     </ul>
-
                 </div>
 
-
                 <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
 
-                    <h3 class="text-xl font-bold mb-4">
-                        Contact Us
-                    </h3>
-
-                    <p class="text-gray-400 mb-2">
-                        Islamabad, Pakistan
-                    </p>
-
-                    <p class="text-gray-400">
-                        Email: info@nationaltourism.com
-                    </p>
-
+                    <p class="text-gray-400 mb-2">Islamabad, Pakistan</p>
+                    <p class="text-gray-400">Email: info@nationaltourism.com</p>
                 </div>
 
             </div>
 
-
             <div class="border-t border-gray-700 mt-8 pt-6 text-center">
-
                 <p class="text-gray-400">
                     © 2026 National Tourism Pakistan. All Rights Reserved.
                 </p>
-
             </div>
 
         </div>
 
     </footer>
 
+    <!-- JavaScript: Load Tours from MongoDB -->
+    <script>
+
+        async function loadTours() {
+
+            const container = document.getElementById("tours-container");
+
+            try {
+
+                const response = await fetch("/tours/public");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error("Could not load tour packages.");
+                }
+
+                if (data.tours.length === 0) {
+
+                    container.innerHTML = `
+                        <p class="text-center text-gray-600 col-span-3">
+                            No tour packages are available at the moment.
+                        </p>
+                    `;
+
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                data.tours.forEach(tour => {
+
+                    const card = document.createElement("div");
+                    card.className = "bg-white rounded-xl shadow-md overflow-hidden";
+
+                    // Tour Image
+                    const image = document.createElement("img");
+
+                    image.src = tour.image ||
+                        "https://placehold.co/600x400?text=Tour+Package";
+
+                    image.alt = tour.name;
+                    image.className = "w-full h-56 object-cover";
+
+                    image.onerror = function () {
+                        this.src = "https://placehold.co/600x400?text=Tour+Package";
+                    };
+
+                    // Card Content
+                    const content = document.createElement("div");
+                    content.className = "p-6";
+
+                    const heading = document.createElement("h3");
+                    heading.className = "text-xl font-bold mb-3 text-green-800";
+                    heading.textContent = tour.name;
+
+                    const description = document.createElement("p");
+                    description.className = "text-gray-600 mb-4";
+                    description.textContent = tour.description;
+
+                    const duration = document.createElement("p");
+                    duration.className = "font-semibold text-green-700 mb-4";
+                    duration.textContent = tour.duration;
+
+                    const price = document.createElement("p");
+                    price.className = "text-2xl font-bold mb-5";
+                    price.textContent =
+                        "Rs. " + Number(tour.price).toLocaleString();
+
+                    // Book Now Button
+                    const bookButton = document.createElement("a");
+
+                    bookButton.href = "booking.html?tourId=" +
+                        encodeURIComponent(tour._id);
+
+                    bookButton.className =
+                        "inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800";
+
+                    bookButton.textContent = "Book Now";
+
+                    content.append(
+                        heading,
+                        description,
+                        duration,
+                        price,
+                        bookButton
+                    );
+
+                    card.append(image, content);
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                container.innerHTML = `
+                    <p class="text-red-600 text-center col-span-3">
+                        Error loading tours. Please try again.
+                    </p>
+                `;
+
+                console.error(error);
+
+            }
+
+        }
+
+        loadTours();
+
+    </script>
 
 </body>
-
 </html>

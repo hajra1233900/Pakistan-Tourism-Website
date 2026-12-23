@@ -1,31 +1,28 @@
+
 const express = require("express");
 const router = express.Router();
 
 const {
     getAllTours,
     getPublicTours,
-    getAddForm,
     createTour,
-    getEditForm,
     updateTour,
     deleteTour
 } = require("../controllers/tourController");
 
-// PUBLIC: Display tours on visitor website
+// PUBLIC: Get tours for visitor website
 router.get("/public", getPublicTours);
 
-// READ
+// READ: Get all tours for admin
 router.get("/", getAllTours);
 
-// CREATE
-router.get("/new", getAddForm);
+// CREATE: Add a new tour
 router.post("/", createTour);
 
-// UPDATE
-router.get("/edit/:id", getEditForm);
-router.post("/edit/:id", updateTour);
+// UPDATE: Edit an existing tour
+router.put("/:id", updateTour);
 
-// DELETE
-router.post("/delete/:id", deleteTour);
+// DELETE: Remove a tour
+router.delete("/:id", deleteTour);
 
 module.exports = router;

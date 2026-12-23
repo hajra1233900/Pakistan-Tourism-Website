@@ -2,92 +2,115 @@
 const Booking = require("../models/Booking");
 const Tour = require("../models/Tour");
 
-// READ: Display all bookings (Admin)
+// READ: Get all bookings for admin
 const getAllBookings = async (req, res) => {
     try {
         const bookings = await Booking.find();
 
-        res.render("bookings/index", { bookings });
-
+        res.status(200).json({
+            success: true,
+            bookings
+        });
     } catch (error) {
-        res.status(500).send("Error fetching bookings");
+        res.status(500).json({
+            success: false,
+            message: "Error fetching bookings"
+        });
     }
-};
-
-// CREATE: Display booking form (Admin)
-const getBookingForm = (req, res) => {
-    res.render("bookings/create");
 };
 
 // CREATE: Save a new booking (Admin)
 const createBooking = async (req, res) => {
     try {
-        await Booking.create(req.body);
+        const booking = await Booking.create(req.body);
 
-        res.redirect("/bookings");
-
+        res.status(201).json({
+            success: true,
+            message: "Booking created successfully",
+            booking
+        });
     } catch (error) {
-        res.status(400).send("Error creating booking: " + error.message);
-    }
-};
-
-// UPDATE: Display edit form
-const getEditBookingForm = async (req, res) => {
-    try {
-        const booking = await Booking.findById(req.params.id);
-
-        if (!booking) {
-            return res.status(404).send("Booking not found");
-        }
-
-        res.render("bookings/edit", { booking });
-
-    } catch (error) {
-        res.status(500).send("Error fetching booking");
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
 // UPDATE: Save edited booking
 const updateBooking = async (req, res) => {
     try {
-        await Booking.findByIdAndUpdate(
+        const booking = await Booking.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { runValidators: true }
+            { new: true, runValidators: true }
         );
 
-        res.redirect("/bookings");
+        if (!booking) {
+            return res.status(404).json({
+                success: false,
+                message: "Booking not found"
+            });
+        }
 
+        res.status(200).json({
+            success: true,
+            message: "Booking updated successfully",
+            booking
+        });
     } catch (error) {
-        res.status(400).send("Error updating booking");
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
 // DELETE: Remove a booking
 const deleteBooking = async (req, res) => {
     try {
-        await Booking.findByIdAndDelete(req.params.id);
+        const booking = await Booking.findByIdAndDelete(req.params.id);
 
-        res.redirect("/bookings");
+        if (!booking) {
+            return res.status(404).json({
+                success: false,
+                message: "Booking not found"
+            });
+        }
 
+        res.status(200).json({
+            success: true,
+            message: "Booking deleted successfully"
+        });
     } catch (error) {
-        res.status(500).send("Error deleting booking");
+        res.status(500).json({
+            success: false,
+            message: "Error deleting booking"
+        });
     }
 };
 
-// PUBLIC: Display booking form for selected tour
+// PUBLIC: Get booking details for selected tour
 const getPublicBookingForm = async (req, res) => {
     try {
         const tour = await Tour.findById(req.params.tourId);
 
         if (!tour) {
-            return res.status(404).send("Tour not found");
+            return res.status(404).json({
+                success: false,
+                message: "Tour not found"
+            });
         }
 
-        res.render("public/booking", { tour });
-
+        res.status(200).json({
+            success: true,
+            tour
+        });
     } catch (error) {
-        res.status(500).send("Error loading booking form");
+        res.status(500).json({
+            success: false,
+            message: "Error loading booking details"
+        });
     }
 };
 
@@ -97,7 +120,10 @@ const createPublicBooking = async (req, res) => {
         const tour = await Tour.findById(req.params.tourId);
 
         if (!tour) {
-            return res.status(404).send("Tour not found");
+            return res.status(404).json({
+                success: false,
+                message: "Tour not found"
+            });
         }
 
         const booking = await Booking.create({
@@ -110,19 +136,22 @@ const createPublicBooking = async (req, res) => {
             message: req.body.message
         });
 
-        res.render("public/booking-success", { booking });
-
+        res.status(201).json({
+            success: true,
+            message: "Your booking has been submitted successfully!",
+            booking
+        });
     } catch (error) {
-        res.status(400).send("Error submitting booking: " + error.message);
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
-// EXPORT ALL FUNCTIONS
 module.exports = {
     getAllBookings,
-    getBookingForm,
     createBooking,
-    getEditBookingForm,
     updateBooking,
     deleteBooking,
     getPublicBookingForm,
